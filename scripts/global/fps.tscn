@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c4j4yjjoolnwk"]
+
+[ext_resource type="Script" uid="uid://dpisifaldmc2s" path="res://scripts/global/fps.gd" id="1_s2xmn"]
+
+[node name="Fps" type="CanvasLayer" unique_id=1038202197]
+script = ExtResource("1_s2xmn")
+
+[node name="Label" type="Label" parent="." unique_id=25229662]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)

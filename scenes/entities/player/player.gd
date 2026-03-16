@@ -10,15 +10,23 @@ enum State {
 @export_category("Stats")
 @export var speed: int = 400
 @export var attack_speed: float = 0.6
+@export var attack_damage: int = 60
+@export var max_hitpoints: int = 150
 
+var hitpoints: int = max_hitpoints
 var state: State = State.IDLE
 var move_direction: Vector2 = Vector2.ZERO
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_playback: AnimationNodeStateMachinePlayback = $AnimationTree["parameters/playback"]
+@onready var progress_bar: ProgressBar = $CanvasLayer/ProgressBar
+@onready var label: Label = $CanvasLayer/Label
 
 func _ready() -> void:
 	animation_tree.set_active(true)
+	progress_bar.max_value = max_hitpoints
+	progress_bar.value = hitpoints
+	label.text = "Health" + str(hitpoints)
 
 
 # TIP TO SELF
@@ -80,3 +88,20 @@ func update_animation():
 			animation_playback.travel("run")
 		State.ATTACK:
 			animation_playback.travel("attack")
+
+
+func take_damage(damage_taken: int) -> void:
+	hitpoints -= damage_taken
+	progress_bar.value = hitpoints
+	label.text = "Health" + str(hitpoints)
+	if hitpoints <= 0:
+		death()
+
+
+func death() -> void:
+	# TODO: death logic
+	get_tree().reload_current_scene()
+
+
+func _on_hit_box_area_entered(area: Area2D) -> void:
+	area.owner.take_damage(attack_damage)
